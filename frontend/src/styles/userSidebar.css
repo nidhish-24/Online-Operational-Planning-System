@@ -1,0 +1,95 @@
+.user-sidebar {
+  width: 260px;
+  height: 100vh;
+  background: linear-gradient(180deg, #4e2a84, #6b3ec9);
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 28px 22px;
+  position: fixed;
+  box-shadow: 4px 0 20px rgba(0, 0, 0, 0.08);
+}
+
+/* Top Logo Section */
+.sidebar-top {
+  margin-bottom: 40px;
+}
+
+.sidebar-logo {
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.sidebar-subtitle {
+  font-size: 12px;
+  opacity: 0.7;
+  margin-top: 4px;
+}
+
+/* Menu */
+.sidebar-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.sidebar-item {
+  background: transparent;
+  border: none;
+  color: white;
+  text-align: left;
+  padding: 12px 16px;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.sidebar-item:hover {
+  background: rgba(255, 255, 255, 0.15);
+  transform: translateX(6px);
+}
+
+/* Active State */
+.sidebar-item.active {
+  background: white;
+  color: #4e2a84;
+  font-weight: 600;
+}
+
+.sidebar-item.active::before {
+  content: "";
+  position: absolute;
+  left: -22px;
+  top: 0;
+  height: 100%;
+  width: 4px;
+  background: white;
+  border-radius: 4px;
+}
+
+/* Logout */
+.sidebar-bottom {
+  margin-bottom: 20px;
+}
+
+.sidebar-logout {
+  width: 100%;
+  padding: 12px;
+  border-radius: 10px;
+  border: none;
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.sidebar-logout:hover {
+  background: white;
+  color: #4e2a84;
+}

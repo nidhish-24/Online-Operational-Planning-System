@@ -1,0 +1,93 @@
+.progress-container {
+  display: flex;
+  min-height: 100vh;
+  background: #f4effa;
+}
+
+.progress-content {
+  flex: 1;
+  padding: 40px;
+}
+
+.progress-content h2 {
+  margin-bottom: 24px;
+  color: #2d2a4a;
+  font-size: 28px;
+}
+
+/* TABLE CARD */
+.table-wrapper {
+  background: #ffffff;
+  padding: 24px;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  overflow-x: auto;
+}
+
+.progress-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.progress-table th,
+.progress-table td {
+  padding: 14px 16px;
+  text-align: left;
+  font-size: 14px;
+}
+
+.progress-table th {
+  background: #f4effa;
+  color: #333;
+  font-weight: 600;
+}
+
+.progress-table tr:not(:last-child) {
+  border-bottom: 1px solid #eee;
+}
+
+/* STATUS BADGES */
+.status {
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: capitalize;
+}
+
+.status.completed {
+  background: #e6f4ea;
+  color: #2e7d32;
+}
+
+.status.started {
+  background: #fff4e5;
+  color: #ef6c00;
+}
+
+.status.pending {
+  background: #fdecea;
+  color: #c62828;
+}
+
+/* PROGRESS BAR */
+.progress-bar {
+  height: 8px;
+  width: 120px;
+  background: #e0e0e0;
+  border-radius: 6px;
+  overflow: hidden;
+  display: inline-block;
+  margin-right: 8px;
+}
+
+.progress-fill {
+  height: 100%;
+  background: #6a5acd;
+  border-radius: 6px;
+}
+
+.progress-text {
+  font-size: 12px;
+  color: #555;
+}

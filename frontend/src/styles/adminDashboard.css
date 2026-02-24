@@ -1,0 +1,267 @@
+/* =========================
+   THEME COLOR PALETTE
+========================= */
+:root {
+  --bg-light: #f4effa;
+  --primary: #532b88;
+  --secondary: #9b72cf;
+  --accent: #c8b1e4;
+
+  --white: #ffffff;
+  --text-dark: #2e1a47;
+  --text-muted: #6b5a85;
+}
+
+/* =========================
+   GLOBAL LAYOUT
+========================= */
+.admin-container {
+  display: flex;
+  height: 100vh;
+  background-color: var(--bg-light);
+  font-family: "Segoe UI", sans-serif;
+}
+
+/* =========================
+   SIDEBAR
+========================= */
+.sidebar {
+  width: 240px;
+  background-color: var(--primary);
+  color: var(--white);
+  padding: 35px;
+}
+
+.logo {
+  font-size: 35px;   /* was 22px */
+  font-weight: 7000;
+  margin-bottom: 40px;
+  color: var(--white);
+}
+.sidebar ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.sidebar li {
+  padding: 14px 18px;
+  margin-bottom: 14px;
+  border-radius: 12px;
+  cursor: pointer;
+
+  font-size: 16px;   /* NEW */
+  font-weight: 500;  /* NEW */
+
+  color: #eadcff;
+  transition: background 0.2s ease;
+}
+
+
+.sidebar li:hover,
+.sidebar li.active {
+  background-color: var(--secondary);
+  color: var(--white);
+  font-weight: 600; /* NEW */
+}
+
+
+/* =========================
+   MAIN CONTENT
+========================= */
+.main-content {
+  flex: 1;
+  padding: 30px;
+  overflow-y: auto;
+}
+
+/* =========================
+   HEADER
+========================= */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+.header h1 {
+  font-size: 26px;
+  color: var(--text-dark);
+}
+
+.admin-profile {
+  background-color: var(--secondary);
+  color: var(--white);
+  padding: 8px 18px;
+  border-radius: 20px;
+  font-size: 14px;
+}
+
+/* =========================
+   STATS CARDS
+========================= */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
+  margin-bottom: 35px;
+}
+
+.card {
+  background: var(--white);
+  padding: 22px;
+  border-radius: 18px;
+  box-shadow: 0 12px 30px rgba(83, 43, 136, 0.15);
+  transition: transform 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+}
+
+.card h3 {
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.card p {
+  font-size: 28px;
+  font-weight: bold;
+  margin-top: 10px;
+  color: var(--primary);
+}
+
+/* =========================
+   CHART SECTION
+========================= */
+.chart-box {
+  background: var(--white);
+  padding: 24px;
+  border-radius: 18px;
+  box-shadow: 0 12px 30px rgba(83, 43, 136, 0.15);
+}
+
+.chart-box h3 {
+  color: var(--text-dark);
+  margin-bottom: 14px;
+}
+
+.chart-placeholder {
+  height: 220px;
+  border-radius: 16px;
+  background: linear-gradient(
+    135deg,
+    var(--secondary),
+    var(--accent)
+  );
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--primary);
+  font-weight: 600;
+  font-size: 16px;
+}
+
+.chart-placeholder {
+  height: 220px;
+  border-radius: 16px;
+  background: linear-gradient(
+    135deg,
+    var(--secondary),
+    var(--accent)
+  );
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: var(--primary);
+  font-weight: 600;
+  font-size: 18px;   /* increased */
+}
+/* Sidebar layout control */
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* Top section */
+.sidebar-top {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Menu list */
+.menu {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+/* Bottom logout */
+.sidebar-bottom {
+  padding-bottom: 10px;
+}
+
+.logout-btn {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 12px;
+  background-color: var(--accent);
+  color: var(--primary);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.logout-btn:hover {
+  background-color: var(--secondary);
+  color: var(--white);
+}
+.sidebar {
+  width: 240px;
+  background-color: var(--primary);
+  color: var(--white);
+  padding: 24px;
+
+  display: flex;
+  flex-direction: column;
+}
+
+/* TOP SECTION */
+.sidebar-top {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* MENU */
+.menu {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.menu li {
+  padding: 14px 18px;
+  margin-bottom: 14px;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  color: #eadcff;
+}
+
+.menu li:hover,
+.menu li.active {
+  background-color: var(--secondary);
+  color: var(--white);
+}
+
+/* PUSH LOGOUT TO BOTTOM */
+.sidebar-bottom {
+  margin-top: auto;   /* 🔥 THIS IS THE KEY LINE */
+}

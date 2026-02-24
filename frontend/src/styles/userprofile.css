@@ -1,0 +1,109 @@
+/* Page background */
+.profile-container,
+.main-content {
+  background: #f4effa;
+  min-height: 100vh;
+  padding: 30px;
+}
+
+/* Header */
+.profile-header {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  background: #ffffff;
+  padding: 22px;
+  border-radius: 16px;
+  margin-bottom: 28px;
+  box-shadow: 0 10px 25px rgba(83, 43, 136, 0.08);
+}
+
+/* Avatar */
+.avatar {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: #532b88;
+  color: #ffffff;
+  font-size: 30px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Name */
+.profile-header h2 {
+  margin: 0;
+  color: #532b88;
+}
+
+/* Role badge */
+.role {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+  background: #9b72cf;
+  color: #ffffff;
+}
+
+/* Grid layout */
+.profile-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 22px;
+}
+
+/* Cards */
+.profile-card {
+  background: #ffffff;
+  padding: 22px;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(83, 43, 136, 0.08);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.profile-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 40px rgba(83, 43, 136, 0.15);
+}
+
+/* Card headings */
+.profile-card h4 {
+  margin-bottom: 14px;
+  color: #532b88;
+  border-bottom: 2px solid #c8b1e4;
+  padding-bottom: 6px;
+}
+
+/* Text */
+.profile-card p {
+  margin: 8px 0;
+  color: #4b3c69;
+  font-size: 14.5px;
+}
+
+.profile-card strong {
+  color: #532b88;
+}
+
+/* Admin section */
+.admin-card {
+  margin-top: 28px;
+  background: #ffffff;
+  border-left: 6px solid #532b88;
+}
+
+.admin-card p {
+  color: #532b88;
+  font-weight: 500;
+}
+
+/* Status highlight */
+.profile-card span {
+  color: #9b72cf;
+  font-weight: 600;
+}

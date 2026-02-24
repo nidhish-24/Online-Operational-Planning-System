@@ -1,0 +1,21 @@
+.task-page {
+  display: flex;
+  min-height: 100vh;
+  background: #f4effa; /* global bg */
+}
+
+.task-content {
+  flex: 1;
+  padding: 32px;
+}
+
+.task-content h2 {
+  color: #532b88;
+  margin-bottom: 20px;
+}
+
+.task-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); /* BIGGER cards */
+  gap: 28px;
+}
