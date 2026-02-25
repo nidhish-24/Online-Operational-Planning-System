@@ -1,60 +1,73 @@
+import { useEffect, useState } from "react";
+import { supabase } from "../supabase";
 import "../styles/taskHistory.css";
 import "../styles/dashboard.css";
 import UserSidebar from "../components/UserSidebar";
 
 function TaskHistory() {
+  const [tasks, setTasks] = useState([]);
 
-  // 🔸 TEMP DATA (replace with DB later)
-  const tasks = [
-  {
-    id: 1,
-    title: "Prepare weekly report",
-    status: "Completed",
-    date: "01 Feb 2026",
-    deadline: "02 Feb 2026",
-  },
-  {
-    id: 2,
-    title: "Update client data",
-    status: "Pending",
-    date: "03 Feb 2026",
-    deadline: "06 Feb 2026",
-  },
-  {
-    id: 3,
-    title: "Team meeting",
-    status: "Completed",
-    date: "04 Feb 2026",
-    deadline: "04 Feb 2026",
-  },
-  {
-    id: 4,
-    title: "Fix dashboard bugs",
-    status: "Pending",
-    date: "05 Feb 2026",
-    deadline: "08 Feb 2026",
-  },
-];
+  useEffect(() => {
+    fetchTaskHistory();
+  }, []);
 
+  const fetchTaskHistory = async () => {
+    // 🔹 Get logged-in user
+    const {
+      data: { user },
+    } = await supabase.auth.getUser();
+
+    if (!user) return;
+
+    // 🔹 Fetch assignments + join tasks
+    const { data, error } = await supabase
+      .from("task_assignments")
+      .select(`
+        id,
+        status,
+        deadline,
+        created_at,
+        tasks (
+          title
+        )
+      `)
+      .eq("staff_id", user.id)
+      .order("created_at", { ascending: false });
+
+    if (error) {
+      console.error("Error fetching task history:", error);
+      return;
+    }
+
+    const formattedTasks = data.map((item) => ({
+      id: item.id,
+      title: item.tasks.title,
+      status: item.status,
+      date: new Date(item.created_at).toLocaleDateString("en-GB", {
+        day: "2-digit",
+        month: "short",
+        year: "numeric",
+      }),
+      deadline: new Date(item.deadline).toLocaleDateString("en-GB", {
+        day: "2-digit",
+        month: "short",
+        year: "numeric",
+      }),
+    }));
+
+    setTasks(formattedTasks);
+  };
 
   return (
     <div className="dashboard">
-
-      {/* SIDEBAR */}
       <UserSidebar active="Task History" />
 
-      {/* MAIN CONTENT */}
       <main className="main-content">
+        <header className="top-bar">
+          <h2>Task History</h2>
+          <span className="role-badge">User</span>
+        </header>
 
-        {/* Header */}
-<header className="top-bar">
-  <h2>Task History</h2>
-  <span className="role-badge">User</span>
-</header>
-
-
-
-        {/* Task History Table */}
         <section className="task-history-card">
           <table className="task-table">
             <thead>
@@ -67,29 +80,37 @@ function TaskHistory() {
             </thead>
 
             <tbody>
-            {tasks.map((task) => (
-                <tr key={task.id}>
-                <td>{task.title}</td>
-
-                <td>
-                <span
-                className={`status-badge ${
-                task.status === "Completed" ? "completed" : "pending"
-                }`}
-                >
-                {task.status}
-                </span>
-                </td>
-
-                <td>{task.date}</td>
-                <td>{task.deadline}</td>
+              {tasks.length === 0 ? (
+                <tr>
+                  <td colSpan="4" style={{ textAlign: "center" }}>
+                    No tasks found
+                  </td>
                 </tr>
+              ) : (
+                tasks.map((task) => (
+                  <tr key={task.id}>
+                    <td>{task.title}</td>
 
-              ))}
+                    <td>
+                      <span
+                        className={`status-badge ${
+                          task.status === "completed"
+                            ? "completed"
+                            : "pending"
+                        }`}
+                      >
+                        {task.status}
+                      </span>
+                    </td>
+
+                    <td>{task.date}</td>
+                    <td>{task.deadline}</td>
+                  </tr>
+                ))
+              )}
             </tbody>
           </table>
         </section>
-
       </main>
     </div>
   );

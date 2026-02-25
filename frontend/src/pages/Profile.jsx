@@ -7,6 +7,13 @@ import Sidebar from "../components/Sidebar";
 function Profile() {
   const [profile, setProfile] = useState(null);
 
+  const [formData, setFormData] = useState({
+    age: "",
+    phone: "",
+  });
+
+  const [isEditing, setIsEditing] = useState(false);
+
   useEffect(() => {
     fetchProfile();
   }, []);
@@ -33,6 +40,8 @@ function Profile() {
     }
 
     setProfile(data);
+
+    // Fill edit form values
     setFormData({
       age: data.age || "",
       phone: data.phone || "",
@@ -75,7 +84,6 @@ function Profile() {
       <Sidebar role={profile.role} active="Profile" />
 
       <main className="main-content">
-
         {/* ================= HEADER ================= */}
         <div className="profile-header">
           <div className="avatar">
@@ -90,27 +98,74 @@ function Profile() {
         </div>
 
         {/* ================= PERSONAL INFO ================= */}
-        {/* ================= PERSONAL INFO ================= */}
-<div className="profile-grid">
-  <div className="profile-card">
-    <h4>Personal Info</h4>
+        <div className="profile-grid">
+          <div className="profile-card">
+            <h4>Personal Info</h4>
 
-    <div className="info-row">
-      <span>Email :</span>
-      <span>{profile.email}</span>
-    </div>
+            <div className="info-row">
+              <span>Email :</span>
+              <span>{profile.email}</span>
+            </div>
 
-    <div className="info-row">
-      <span>Age :</span>
-      <span>{profile.age || "Not set"}</span>
-    </div>
+            {isEditing ? (
+              <>
+                <div className="info-row">
+                  <span>Age :</span>
+                  <input
+                    type="number"
+                    value={formData.age}
+                    onChange={(e) =>
+                      setFormData({
+                        ...formData,
+                        age: e.target.value,
+                      })
+                    }
+                  />
+                </div>
 
-    <div className="info-row">
-      <span>Phone :</span>
-      <span>{profile.phone || "Not set"}</span>
-    </div>
-  </div>
-</div>
+                <div className="info-row">
+                  <span>Phone :</span>
+                  <input
+                    type="text"
+                    value={formData.phone}
+                    onChange={(e) =>
+                      setFormData({
+                        ...formData,
+                        phone: e.target.value,
+                      })
+                    }
+                  />
+                </div>
+
+                <button
+                  onClick={handleUpdate}
+                  className="save-btn"
+                >
+                  Save
+                </button>
+              </>
+            ) : (
+              <>
+                <div className="info-row">
+                  <span>Age :</span>
+                  <span>{profile.age || "Not set"}</span>
+                </div>
+
+                <div className="info-row">
+                  <span>Phone :</span>
+                  <span>{profile.phone || "Not set"}</span>
+                </div>
+
+                <button
+                  onClick={() => setIsEditing(true)}
+                  className="edit-btn"
+                >
+                  Edit
+                </button>
+              </>
+            )}
+          </div>
+        </div>
 
         {/* ================= ADMIN CONTROLS ================= */}
         {profile.role === "admin" && (
@@ -121,7 +176,6 @@ function Profile() {
             <p>✔ View Reports</p>
           </div>
         )}
-
       </main>
     </div>
   );

@@ -22,12 +22,12 @@
   font-weight: 600;
 }
 
-/* ENLARGED FORM CARD */
+/* FORM CARD */
 .assign-form {
   background: #ffffff;
-  padding: 36px;             /* increased padding */
+  padding: 36px;
   width: 100%;
-  max-width: 540px;          /* 🔥 bigger size */
+  max-width: 540px;
   border-radius: 18px;
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
 }
@@ -45,15 +45,32 @@
   color: #444;
 }
 
-/* INPUTS */
+/* 🔹 INPUT FIELDS */
 .form-group input {
-  padding: 12px 14px;        /* larger inputs */
+  padding: 12px 14px;
   border-radius: 10px;
   border: 1px solid #ccc;
   font-size: 15px;
+  transition: 0.2s ease;
 }
 
 .form-group input:focus {
+  outline: none;
+  border-color: #6a5acd;
+}
+
+/* 🔹 TEXTAREA FOR TASK DESCRIPTION */
+.form-group textarea {
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  font-size: 15px;
+  resize: none;            /* Clean look */
+  min-height: 90px;        /* Good height */
+  transition: 0.2s ease;
+}
+
+.form-group textarea:focus {
   outline: none;
   border-color: #6a5acd;
 }

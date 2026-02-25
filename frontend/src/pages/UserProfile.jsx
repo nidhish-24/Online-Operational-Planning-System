@@ -16,9 +16,6 @@ function UserProfile() {
     fetchProfile();
   }, []);
 
-  // =========================
-  // Fetch Profile
-  // =========================
   const fetchProfile = async () => {
     const {
       data: { user },
@@ -26,7 +23,7 @@ function UserProfile() {
 
     if (!user) return;
 
-    // 🔹 Get profile data
+    // 🔹 Fetch profile
     const { data: profileData, error } = await supabase
       .from("profiles")
       .select("*")
@@ -40,15 +37,15 @@ function UserProfile() {
 
     setProfile(profileData);
 
-    // 🔹 Get task summary (assuming tasks table has assigned_to & status)
-    const { data: tasks, error: taskError } = await supabase
-      .from("tasks")
+    // 🔹 Fetch task summary from task_assignments
+    const { data: assignments, error: taskError } = await supabase
+      .from("task_assignments")
       .select("status")
-      .eq("assigned_to", user.id);
+      .eq("staff_id", user.id);
 
-    if (!taskError && tasks) {
-      const total = tasks.length;
-      const completed = tasks.filter(
+    if (!taskError && assignments) {
+      const total = assignments.length;
+      const completed = assignments.filter(
         (task) => task.status === "completed"
       ).length;
       const pending = total - completed;
@@ -61,13 +58,9 @@ function UserProfile() {
 
   return (
     <div className="dashboard">
-
-      {/* SIDEBAR */}
       <UserSidebar active="Profile" />
 
-      {/* MAIN CONTENT */}
       <main className="main-content">
-
         <div className="profile-header">
           <div className="avatar">
             {profile.full_name?.charAt(0).toUpperCase()}
@@ -79,7 +72,6 @@ function UserProfile() {
         </div>
 
         <div className="profile-grid">
-
           <div className="profile-card">
             <h4>Personal Info</h4>
             <p><strong>Email:</strong> {profile.email}</p>
@@ -94,9 +86,7 @@ function UserProfile() {
             <p><strong>Completed:</strong> {taskSummary.completed}</p>
             <p><strong>Pending:</strong> {taskSummary.pending}</p>
           </div>
-
         </div>
-
       </main>
     </div>
   );

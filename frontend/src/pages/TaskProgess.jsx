@@ -1,37 +1,66 @@
 import Sidebar from "../components/UserSidebar";
 import TaskCard from "../components/TaskCard";
 import "../styles/taskProgress.css";
-import { useState } from "react";
-import { supabase } from "../supabaseClient";
+import { useState, useEffect } from "react";
+import { supabase } from "../supabase";
 
 function TaskProgress() {
-  const [tasks, setTasks] = useState([
-    {
-      id: 1,
-      title: "Design Login Page",
-      description: "Create modern UI for login screen",
-      status: "started",
-      progress: 40,
-      document_url: null,
-    },
-    {
-      id: 2,
-      title: "API Integration",
-      description: "Connect frontend with backend",
-      status: "pending",
-      progress: 0,
-      document_url: null,
-    },
-  ]);
-
+  const [tasks, setTasks] = useState([]);
   const [expandedTaskId, setExpandedTaskId] = useState(null);
 
-  const uploadDocument = async (taskId, file) => {
+  useEffect(() => {
+    fetchTasks();
+  }, []);
+
+  const fetchTasks = async () => {
+    // 🔹 Get logged-in user
+    const {
+      data: { user },
+    } = await supabase.auth.getUser();
+
+    if (!user) return;
+
+    // 🔹 Fetch assigned tasks with join
+    const { data, error } = await supabase
+      .from("task_assignments")
+      .select(`
+        id,
+        status,
+        progress,
+        document_url,
+        task_id,
+        tasks (
+          title,
+          description
+        )
+      `)
+      .eq("staff_id", user.id);
+
+    if (error) {
+      console.error("Error fetching tasks:", error);
+      return;
+    }
+
+    // 🔹 Format data for UI
+    const formattedTasks = data.map((item) => ({
+      id: item.task_id,
+      assignment_id: item.id,
+      title: item.tasks.title,
+      description: item.tasks.description,
+      status: item.status,
+      progress: item.progress,
+      document_url: item.document_url,
+    }));
+
+    setTasks(formattedTasks);
+  };
+
+  const uploadDocument = async (assignmentId, file) => {
     if (!file) return null;
 
-    const filePath = `task_docs/${taskId}-${file.name}`;
+    const filePath = `task_docs/${assignmentId}-${file.name}`;
 
-    const { data, error } = await supabase.storage
+    const { error } = await supabase.storage
       .from("documents")
       .upload(filePath, file);
 
@@ -50,7 +79,7 @@ function TaskProgress() {
     let documentUrl = updatedTask.document_url;
 
     if (file) {
-      documentUrl = await uploadDocument(updatedTask.id, file);
+      documentUrl = await uploadDocument(updatedTask.assignment_id, file);
     }
 
     await supabase
@@ -61,16 +90,9 @@ function TaskProgress() {
         document_url: documentUrl,
         updated_at: new Date(),
       })
-      .eq("task_id", updatedTask.id);
+      .eq("id", updatedTask.assignment_id); // 🔥 IMPORTANT FIX
 
-    setTasks((prev) =>
-      prev.map((task) =>
-        task.id === updatedTask.id
-          ? { ...updatedTask, document_url: documentUrl }
-          : task
-      )
-    );
-
+    fetchTasks(); // refresh after update
     setExpandedTaskId(null);
   };
 
@@ -84,11 +106,15 @@ function TaskProgress() {
         <div className="task-grid">
           {tasks.map((task) => (
             <TaskCard
-              key={task.id}
+              key={task.assignment_id}
               task={task}
-              isExpanded={expandedTaskId === task.id}
+              isExpanded={expandedTaskId === task.assignment_id}
               onExpand={() =>
-                setExpandedTaskId(expandedTaskId === task.id ? null : task.id)
+                setExpandedTaskId(
+                  expandedTaskId === task.assignment_id
+                    ? null
+                    : task.assignment_id
+                )
               }
               onUpdate={updateTask}
             />

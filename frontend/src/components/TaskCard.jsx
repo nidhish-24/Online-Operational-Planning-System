@@ -66,15 +66,18 @@ function TaskCard({ task, isExpanded, onExpand, onUpdate }) {
 
           {/* NEW: Existing Uploaded Document Link */}
           {task.document_url && (
-            <a
-              href={task.document_url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="doc-link"
-            >
-              View Uploaded Document
-            </a>
-          )}
+  <div style={{ marginTop: "10px" }}>
+    <a
+      href={task.document_url}
+      target="_blank"
+      rel="noopener noreferrer"
+      style={{ color: "#6a5acd", fontWeight: "bold" }}
+    >
+      📄 View Uploaded Document
+    </a>
+  </div>
+)}
+          
 
           <button className="save-btn" onClick={handleSave}>
             Update Task

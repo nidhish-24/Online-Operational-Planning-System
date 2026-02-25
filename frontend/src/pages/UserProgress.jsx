@@ -1,31 +1,47 @@
+import { useEffect, useState } from "react";
+import { supabase } from "../supabase";
 import "../styles/userProgress.css";
 import UserSidebar from "../components/Sidebar";
 
 function UserProgress() {
-  // 🔹 TEMP DATA (replace with Supabase later)
-  const progressData = [
-    {
-      staffId: "STF001",
-      taskName: "Prepare Weekly Report",
-      status: "Completed",
-      progress: 100,
-      deadline: "05 Feb 2026",
-    },
-    {
-      staffId: "STF002",
-      taskName: "Update Client Data",
-      status: "Started",
-      progress: 60,
-      deadline: "08 Feb 2026",
-    },
-    {
-      staffId: "STF003",
-      taskName: "Design Dashboard",
-      status: "Pending",
-      progress: 0,
-      deadline: "10 Feb 2026",
-    },
-  ];
+  const [progressData, setProgressData] = useState([]);
+
+  useEffect(() => {
+    fetchProgress();
+  }, []);
+
+  const fetchProgress = async () => {
+    try {
+      // 🔹 Get logged-in user (optional filtering)
+      const {
+        data: { user },
+      } = await supabase.auth.getUser();
+
+      const { data, error } = await supabase
+        .from("task_assignments")
+        .select(`
+          id,
+          status,
+          progress,
+          deadline,
+          document_url,
+          tasks(title),
+          profiles!task_assignments_staff_id_fkey(full_name, staff_id)
+        `)
+        // 🔥 OPTIONAL: enable if using multi-admin filtering
+        // .eq("created_by", user.id)
+        ;
+
+      if (error) {
+        console.error("Error fetching progress:", error.message);
+        return;
+      }
+
+      setProgressData(data || []);
+    } catch (err) {
+      console.error("Unexpected error:", err.message);
+    }
+  };
 
   return (
     <div className="progress-container">
@@ -43,34 +59,75 @@ function UserProgress() {
                 <th>Status</th>
                 <th>Completion</th>
                 <th>Deadline</th>
+                <th>Document</th>
               </tr>
             </thead>
 
             <tbody>
-              {progressData.map((item, index) => (
-                <tr key={index}>
-                  <td>{item.staffId}</td>
-                  <td>{item.taskName}</td>
-
-                  <td>
-                    <span className={`status ${item.status.toLowerCase()}`}>
-                      {item.status}
-                    </span>
+              {progressData.length === 0 ? (
+                <tr>
+                  <td colSpan="6" style={{ textAlign: "center" }}>
+                    No tasks found
                   </td>
-
-                  <td>
-                    <div className="progress-bar">
-                      <div
-                        className="progress-fill"
-                        style={{ width: `${item.progress}%` }}
-                      ></div>
-                    </div>
-                    <span className="progress-text">{item.progress}%</span>
-                  </td>
-
-                  <td>{item.deadline}</td>
                 </tr>
-              ))}
+              ) : (
+                progressData.map((item) => (
+                  <tr key={item.id}>
+                    {/* Staff ID */}
+                    <td>{item.profiles?.staff_id || "N/A"}</td>
+
+                    {/* Task Title */}
+                    <td>{item.tasks?.title || "No Title"}</td>
+
+                    {/* Status */}
+                    <td>
+                      <span
+                        className={`status ${
+                          item.status?.toLowerCase() || "pending"
+                        }`}
+                      >
+                        {item.status}
+                      </span>
+                    </td>
+
+                    {/* Progress */}
+                    <td>
+                      <div className="progress-bar">
+                        <div
+                          className="progress-fill"
+                          style={{ width: `${item.progress || 0}%` }}
+                        ></div>
+                      </div>
+                      <span className="progress-text">
+                        {item.progress || 0}%
+                      </span>
+                    </td>
+
+                    {/* ✅ Correct Deadline */}
+                    <td>
+                      {item.deadline
+                        ? new Date(item.deadline).toLocaleDateString()
+                        : "N/A"}
+                    </td>
+
+                    {/* ✅ Document Column */}
+                    <td>
+                      {item.document_url ? (
+                        <a
+                          href={item.document_url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="doc-link"
+                        >
+                          View
+                        </a>
+                      ) : (
+                        "Not Submitted"
+                      )}
+                    </td>
+                  </tr>
+                ))
+              )}
             </tbody>
           </table>
         </div>
