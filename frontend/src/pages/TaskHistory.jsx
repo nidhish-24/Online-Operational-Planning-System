@@ -12,19 +12,19 @@ function TaskHistory() {
   }, []);
 
   const fetchTaskHistory = async () => {
-    // 🔹 Get logged-in user
     const {
       data: { user },
     } = await supabase.auth.getUser();
 
     if (!user) return;
 
-    // 🔹 Fetch assignments + join tasks
     const { data, error } = await supabase
       .from("task_assignments")
       .select(`
         id,
         status,
+        review_status,
+        admin_remark,
         deadline,
         created_at,
         tasks (
@@ -41,18 +41,24 @@ function TaskHistory() {
 
     const formattedTasks = data.map((item) => ({
       id: item.id,
-      title: item.tasks.title,
+      title: item.tasks?.title || "No Title",
       status: item.status,
+      review_status: item.review_status,
+      admin_remark: item.admin_remark,
+
       date: new Date(item.created_at).toLocaleDateString("en-GB", {
         day: "2-digit",
         month: "short",
         year: "numeric",
       }),
-      deadline: new Date(item.deadline).toLocaleDateString("en-GB", {
-        day: "2-digit",
-        month: "short",
-        year: "numeric",
-      }),
+
+      deadline: item.deadline
+        ? new Date(item.deadline).toLocaleDateString("en-GB", {
+            day: "2-digit",
+            month: "short",
+            year: "numeric",
+          })
+        : "N/A",
     }));
 
     setTasks(formattedTasks);
@@ -74,6 +80,7 @@ function TaskHistory() {
               <tr>
                 <th>Task</th>
                 <th>Status</th>
+                <th>Review</th>
                 <th>Created on</th>
                 <th>Deadline</th>
               </tr>
@@ -82,15 +89,17 @@ function TaskHistory() {
             <tbody>
               {tasks.length === 0 ? (
                 <tr>
-                  <td colSpan="4" style={{ textAlign: "center" }}>
+                  <td colSpan="5" style={{ textAlign: "center" }}>
                     No tasks found
                   </td>
                 </tr>
               ) : (
                 tasks.map((task) => (
                   <tr key={task.id}>
+                    {/* Task Name */}
                     <td>{task.title}</td>
 
+                    {/* Task Status */}
                     <td>
                       <span
                         className={`status-badge ${
@@ -103,7 +112,27 @@ function TaskHistory() {
                       </span>
                     </td>
 
+                    {/* Review Status */}
+                    <td>
+                      <span
+                        className={`review-badge ${task.review_status}`}
+                      >
+                        {task.review_status}
+                      </span>
+
+                      {/* Admin Remark */}
+                      {task.review_status === "rejected" &&
+                        task.admin_remark && (
+                          <div className="remark">
+                            Remark: {task.admin_remark}
+                          </div>
+                        )}
+                    </td>
+
+                    {/* Created Date */}
                     <td>{task.date}</td>
+
+                    {/* Deadline */}
                     <td>{task.deadline}</td>
                   </tr>
                 ))

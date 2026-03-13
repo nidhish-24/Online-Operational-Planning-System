@@ -1,81 +1,86 @@
+/* Main Layout */
 .progress-container {
   display: flex;
   min-height: 100vh;
-  background: #f4effa;
+  background: #f4f2f8;
 }
 
+/* Content Area */
 .progress-content {
   flex: 1;
   padding: 40px;
 }
 
+/* Page Title */
 .progress-content h2 {
-  margin-bottom: 24px;
-  color: #2d2a4a;
-  font-size: 28px;
+  font-size: 26px;
+  margin-bottom: 25px;
+  font-weight: 600;
 }
 
-/* TABLE CARD */
+/* Table Wrapper */
 .table-wrapper {
-  background: #ffffff;
-  padding: 24px;
-  border-radius: 16px;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
-  overflow-x: auto;
+  background: white;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0px 4px 10px rgba(0,0,0,0.05);
 }
 
+/* Table */
 .progress-table {
   width: 100%;
   border-collapse: collapse;
 }
 
-.progress-table th,
-.progress-table td {
-  padding: 14px 16px;
-  text-align: left;
-  font-size: 14px;
+/* Table Header */
+.progress-table thead {
+  background: #f2edf8;
 }
 
 .progress-table th {
-  background: #f4effa;
+  text-align: left;
+  padding: 14px;
+  font-size: 14px;
+  font-weight: 600;
   color: #333;
+}
+
+/* Table Rows */
+.progress-table td {
+  padding: 14px;
+  border-bottom: 1px solid #eee;
+  font-size: 14px;
+}
+
+/* Hover Effect */
+.progress-table tbody tr:hover {
+  background: #faf8ff;
+}
+
+/* Status Badge */
+.status {
+  padding: 5px 12px;
+  border-radius: 15px;
+  font-size: 12px;
   font-weight: 600;
 }
 
-.progress-table tr:not(:last-child) {
-  border-bottom: 1px solid #eee;
-}
-
-/* STATUS BADGES */
-.status {
-  padding: 6px 12px;
-  border-radius: 20px;
-  font-size: 12px;
-  font-weight: 500;
-  text-transform: capitalize;
-}
-
 .status.completed {
-  background: #e6f4ea;
-  color: #2e7d32;
-}
-
-.status.started {
-  background: #fff4e5;
-  color: #ef6c00;
+  background: #d4f4dd;
+  color: #1a7f37;
 }
 
 .status.pending {
-  background: #fdecea;
-  color: #c62828;
+  background: #ffe8cc;
+  color: #b26a00;
 }
 
-/* PROGRESS BAR */
+/* Progress Bar */
 .progress-bar {
-  height: 8px;
   width: 120px;
-  background: #e0e0e0;
-  border-radius: 6px;
+  height: 8px;
+  background: #eee;
+  border-radius: 10px;
   overflow: hidden;
   display: inline-block;
   margin-right: 8px;
@@ -84,23 +89,105 @@
 .progress-fill {
   height: 100%;
   background: #6a5acd;
-  border-radius: 6px;
+  border-radius: 10px;
 }
 
 .progress-text {
-  font-size: 12px;
-  color: #555;
+  font-size: 13px;
+  font-weight: 500;
 }
 
+/* Document Link */
 .doc-link {
-  background-color: #6c5ce7;
-  color: white;
-  padding: 6px 10px;
-  border-radius: 6px;
+  color: #6a5acd;
   text-decoration: none;
-  font-size: 13px;
+  font-weight: 500;
 }
 
 .doc-link:hover {
-  background-color: #5a4cd1;
+  text-decoration: underline;
+}
+
+/* Remarks Input */
+.progress-table input {
+  padding: 6px 8px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  font-size: 13px;
+  width: 140px;
+}
+
+/* Buttons */
+
+.approve-btn {
+  background: #4CAF50;
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.approve-btn:hover {
+  background: #3e9442;
+}
+
+.decline-btn {
+  background: #e74c3c;
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.decline-btn:hover {
+  background: #c0392b;
+}
+.view-btn {
+  background-color: #6a5acd;
+  color: white;
+  padding: 6px 14px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 500;
+  display: inline-block;
+  transition: 0.2s ease;
+}
+
+.view-btn:hover {
+  background-color: #5a4acb;
+}
+.review-dropdown {
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  font-size: 13px;
+  margin-bottom: 5px;
+}
+
+.remark-input {
+  display: block;
+  margin-top: 5px;
+  padding: 6px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  width: 140px;
+}
+
+.save-review-btn {
+  margin-top: 6px;
+  padding: 6px 12px;
+  border: none;
+  background: #6a5acd;
+  color: white;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.save-review-btn:hover {
+  background: #5745c5;
 }

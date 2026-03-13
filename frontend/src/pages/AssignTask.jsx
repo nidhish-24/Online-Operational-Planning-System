@@ -116,7 +116,7 @@ function AssignTask() {
         return;
       }
 
-      alert("Task Assigned Successfully ✅");
+      alert("Task Assigned Successfully");
 
       // =============================
       // Reset Form

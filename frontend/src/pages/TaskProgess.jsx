@@ -22,19 +22,22 @@ function TaskProgress() {
 
     // 🔹 Fetch assigned tasks with join
     const { data, error } = await supabase
-      .from("task_assignments")
-      .select(`
-        id,
-        status,
-        progress,
-        document_url,
-        task_id,
-        tasks (
-          title,
-          description
-        )
-      `)
-      .eq("staff_id", user.id);
+  .from("task_assignments")
+  .select(`
+    id,
+    status,
+    progress,
+    document_url,
+    review_status,
+    admin_remark,
+    task_id,
+    tasks (
+      title,
+      description
+    )
+  `)
+  .eq("staff_id", user.id)
+  .neq("review_status", "approved");
 
     if (error) {
       console.error("Error fetching tasks:", error);
@@ -83,14 +86,16 @@ function TaskProgress() {
     }
 
     await supabase
-      .from("task_assignments")
-      .update({
-        status: updatedTask.status,
-        progress: updatedTask.progress,
-        document_url: documentUrl,
-        updated_at: new Date(),
-      })
-      .eq("id", updatedTask.assignment_id); // 🔥 IMPORTANT FIX
+  .from("task_assignments")
+  .update({
+    status: updatedTask.status,
+    progress: updatedTask.progress,
+    document_url: documentUrl,
+    review_status: "pending",   // ⭐ reset review
+    admin_remark: null,         // ⭐ clear old remark
+    updated_at: new Date(),
+  })
+  .eq("id", updatedTask.assignment_id); // 🔥 IMPORTANT FIX
 
     fetchTasks(); // refresh after update
     setExpandedTaskId(null);
