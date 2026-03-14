@@ -3,6 +3,20 @@ import { supabase } from "../supabase";
 import "../styles/dashboard.css";
 import UserSidebar from "../components/UserSidebar";
 
+import {
+  BarChart,
+  Bar,
+  XAxis,
+  YAxis,
+  Tooltip,
+  ResponsiveContainer,
+  PieChart,
+  Pie,
+  Cell
+} from "recharts";
+
+const COLORS = ["#7B5CFF", "#C5B3FF"];
+
 export default function UserDashboard() {
   const [stats, setStats] = useState({
     total: 0,
@@ -15,25 +29,24 @@ export default function UserDashboard() {
   }, []);
 
   const fetchStats = async () => {
-    // 🔹 Get logged-in staff
     const {
       data: { user },
     } = await supabase.auth.getUser();
 
     if (!user) return;
 
-    // 🔹 Fetch staff task assignments
     const { data, error } = await supabase
       .from("task_assignments")
       .select("status")
       .eq("staff_id", user.id);
 
     if (error) {
-      console.error("Error fetching dashboard stats:", error);
+      console.error(error);
       return;
     }
 
     const total = data.length;
+
     const completed = data.filter(
       (task) => task.status === "completed"
     ).length;
@@ -47,6 +60,16 @@ export default function UserDashboard() {
     });
   };
 
+  const barData = [
+    { name: "Completed", value: stats.completed },
+    { name: "Pending", value: stats.pending },
+  ];
+
+  const pieData = [
+    { name: "Completed", value: stats.completed },
+    { name: "Pending", value: stats.pending },
+  ];
+
   return (
     <div className="dashboard">
       <UserSidebar active="Dashboard" />
@@ -57,7 +80,6 @@ export default function UserDashboard() {
           <span className="role-badge">Staff</span>
         </header>
 
-        {/* STAT CARDS */}
         <section className="stats-row">
           <div className="stat-card">
             <h3>On-going Tasks</h3>
@@ -75,27 +97,52 @@ export default function UserDashboard() {
           </div>
         </section>
 
-        {/* PROGRESS SECTION */}
         <section className="progress-wrapper">
+
+          {/* BAR CHART */}
+
           <section className="progress-card">
-            <h3 className="progress-title">Daily Tasks Bar</h3>
-            <div className="chart-placeholder">
-              Bar chart goes here
-            </div>
+            <h3 className="progress-title">Daily Tasks</h3>
+
+            <ResponsiveContainer width="100%" height={250}>
+              <BarChart data={barData}>
+                <XAxis dataKey="name" />
+                <YAxis />
+                <Tooltip />
+                <Bar dataKey="value" fill="#7B5CFF" />
+              </BarChart>
+            </ResponsiveContainer>
+
           </section>
+
+          {/* PIE CHART */}
 
           <section className="progress-card">
             <h3 className="progress-title">
               Task Completion Percentage
             </h3>
-            <div className="chart-placeholder circle">
-              {stats.total > 0
-                ? `${Math.round(
-                    (stats.completed / stats.total) * 100
-                  )}%`
-                : "0%"}
-            </div>
+
+            <ResponsiveContainer width="100%" height={250}>
+              <PieChart>
+                <Pie
+                  data={pieData}
+                  dataKey="value"
+                  outerRadius={80}
+                  label
+                >
+                  {pieData.map((entry, index) => (
+                    <Cell
+                      key={index}
+                      fill={COLORS[index % COLORS.length]}
+                    />
+                  ))}
+                </Pie>
+                <Tooltip />
+              </PieChart>
+            </ResponsiveContainer>
+
           </section>
+
         </section>
       </main>
     </div>
