@@ -66,7 +66,7 @@ function UserProgress() {
 
   return (
     <div className="progress-container">
-      <UserSidebar />
+     <UserSidebar role="admin" active="User Progress" />
 
       <div className="progress-content">
         <h2>User Progress</h2>

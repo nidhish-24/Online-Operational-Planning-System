@@ -1,70 +1,88 @@
+:root {
+  --bg-light: #ede8f7;
+  --primary-dark: #3b1f6b;
+  --secondary: #7c4dbd;
+  --accent-light: #c8b1e4;
+  --white: #ffffff;
+  --text-muted: #8e82a8;
+  --primary: #4e2a84;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", sans-serif;
+}
+
 .user-sidebar {
-  width: 260px;
+  width: 230px;
   height: 100vh;
-  background: linear-gradient(180deg, #4e2a84, #6b3ec9);
+  background: linear-gradient(180deg, #3b1f6b, #5c35a8);
   color: white;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: 28px 22px;
+  padding: 28px 18px;
   position: fixed;
-  box-shadow: 4px 0 20px rgba(0, 0, 0, 0.08);
+  box-shadow: 4px 0 20px rgba(0, 0, 0, 0.12);
 }
 
-/* Top Logo Section */
 .sidebar-top {
-  margin-bottom: 40px;
+  margin-bottom: 32px;
 }
 
 .sidebar-logo {
   font-size: 26px;
-  font-weight: 700;
+  font-weight: 800;
   letter-spacing: 1px;
+  color: white;
 }
 
 .sidebar-subtitle {
-  font-size: 12px;
-  opacity: 0.7;
+  font-size: 11px;
+  opacity: 0.6;
   margin-top: 4px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
 }
 
-/* Menu */
 .sidebar-menu {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 6px;
 }
 
 .sidebar-item {
   background: transparent;
   border: none;
-  color: white;
+  color: rgba(255, 255, 255, 0.75);
   text-align: left;
-  padding: 12px 16px;
+  padding: 11px 14px;
   border-radius: 10px;
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 500;
   cursor: pointer;
-  transition: all 0.3s ease;
+  transition: all 0.25s ease;
   position: relative;
 }
 
 .sidebar-item:hover {
-  background: rgba(255, 255, 255, 0.15);
-  transform: translateX(6px);
+  background: rgba(255, 255, 255, 0.12);
+  color: white;
+  transform: translateX(4px);
 }
 
-/* Active State */
 .sidebar-item.active {
   background: white;
-  color: #4e2a84;
-  font-weight: 600;
+  color: #3b1f6b;
+  font-weight: 700;
 }
 
 .sidebar-item.active::before {
   content: "";
   position: absolute;
-  left: -22px;
+  left: -18px;
   top: 0;
   height: 100%;
   width: 4px;
@@ -72,24 +90,24 @@
   border-radius: 4px;
 }
 
-/* Logout */
 .sidebar-bottom {
-  margin-bottom: 20px;
+  margin-bottom: 8px;
 }
 
 .sidebar-logout {
   width: 100%;
-  padding: 12px;
+  padding: 11px;
   border-radius: 10px;
   border: none;
-  background: rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.15);
   color: white;
   font-weight: 500;
   cursor: pointer;
-  transition: all 0.3s ease;
+  transition: all 0.25s ease;
+  font-size: 14px;
 }
 
 .sidebar-logout:hover {
   background: white;
-  color: #4e2a84;
+  color: #3b1f6b;
 }

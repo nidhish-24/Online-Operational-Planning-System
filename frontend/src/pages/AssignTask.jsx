@@ -142,7 +142,8 @@ function AssignTask() {
   // =============================
   return (
     <div className="assign-container">
-      <UserSidebar />
+      <UserSidebar role="admin" active="Assign Tasks" />
+
 
       <div className="assign-content">
         <h2>Assign Task</h2>

@@ -103,7 +103,7 @@ function TaskProgress() {
 
   return (
     <div className="task-page">
-      <Sidebar />
+     <Sidebar role="user" active="Task Progress" />
 
       <div className="task-content">
         <h2>Task Progress</h2>

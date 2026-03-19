@@ -1,72 +1,119 @@
+/* =========================
+   LAYOUT
+========================= */
 .staff-container {
   display: flex;
   min-height: 100vh;
-  background: #f4effa;
+  background: #ede8f7;
 }
 
 .staff-content {
   flex: 1;
-  padding: 40px;
+  margin-left: 240px;
+  padding: 40px 30px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
 }
 
+/* =========================
+   PAGE TITLE
+========================= */
 .staff-content h2 {
-  margin-bottom: 28px;
-  color: #2d2a4a;
-  font-size: 28px;
+  font-size: 20px;
+  font-weight: 700;
+  color: #3b1f6b;
+  margin-bottom: 24px;
+  align-self: flex-start;
+  margin-left: calc(50% - 220px);
 }
 
+/* =========================
+   FORM CARD
+========================= */
 .staff-form {
-  background: #ffffff;
-  padding: 36px;
-  width: 100%;
-  max-width: 560px;
+  background: white;
   border-radius: 18px;
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
+  padding: 32px;
+  width: 100%;
+  max-width: 480px;
+  box-shadow: 0 2px 16px rgba(83, 43, 136, 0.10);
+  border: 1px solid #ddd5f5;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
 }
 
+/* =========================
+   FORM GROUPS
+========================= */
 .form-group {
   display: flex;
   flex-direction: column;
-  margin-bottom: 18px;
+  gap: 6px;
 }
 
 .form-group label {
-  margin-bottom: 6px;
-  font-weight: 500;
-  color: #444;
+  font-size: 12px;
+  font-weight: 700;
+  color: #8e82a8;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
 }
 
-.form-group input,
-.form-group select {
-  padding: 12px 14px;
+.form-group input {
+  padding: 11px 14px;
   border-radius: 10px;
-  border: 1px solid #ccc;
-  font-size: 15px;
-}
-
-.form-group input:focus,
-.form-group select:focus {
+  border: 1px solid #ddd5f5;
+  font-size: 14px;
+  color: #2e1a47;
+  background: #faf8ff;
+  transition: all 0.2s ease;
   outline: none;
-  border-color: #6a5acd;
+  font-family: "Segoe UI", sans-serif;
 }
 
+.form-group input:focus {
+  border-color: #7c4dbd;
+  background: white;
+  box-shadow: 0 0 0 3px rgba(124, 77, 189, 0.1);
+}
+
+.form-group input:disabled {
+  background: #f0ebfc;
+  color: #8e82a8;
+  cursor: not-allowed;
+}
+
+.form-group input::placeholder {
+  color: #c4b8d8;
+}
+
+/* =========================
+   SUBMIT BUTTON
+========================= */
 .staff-btn {
   width: 100%;
-  margin-top: 10px;
-  padding: 14px;
+  padding: 13px;
+  border-radius: 10px;
   border: none;
-  border-radius: 12px;
-  background: #6a5acd;
+  background: linear-gradient(135deg, #3b1f6b, #7c4dbd);
   color: white;
-  font-size: 16px;
-  font-weight: 500;
+  font-size: 15px;
+  font-weight: 600;
   cursor: pointer;
+  transition: all 0.25s ease;
+  font-family: "Segoe UI", sans-serif;
+  margin-top: 4px;
+  letter-spacing: 0.3px;
 }
 
 .staff-btn:hover {
-  background: #5948c7;
+  background: linear-gradient(135deg, #5c35a8, #9b6dd6);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 16px rgba(83, 43, 136, 0.3);
+}
+
+.staff-btn:active {
+  transform: translateY(0);
 }

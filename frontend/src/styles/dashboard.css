@@ -1,8 +1,12 @@
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@700;800&display=swap');
+
 :root {
-  --bg-light: #f4effa;
-  --primary-dark: #532b88;
-  --secondary: #9b72cf;
+  --bg-light: #ede8f7;
+  --primary-dark: #3b1f6b;
+  --secondary: #7c4dbd;
   --accent-light: #c8b1e4;
+  --white: #ffffff;
+  --text-muted: #8e82a8;
 }
 
 * {
@@ -12,197 +16,185 @@
   font-family: "Segoe UI", sans-serif;
 }
 
+/* ─── LAYOUT ─── */
 .dashboard {
   display: flex;
   min-height: 100vh;
   background: var(--bg-light);
 }
 
-/* SIDEBAR */
+/* ─── SIDEBAR ─── */
 .sidebar {
   width: 240px;
-  background: var(--primary-dark);
+  min-width: 240px;
+  height: 100vh;
+  background: linear-gradient(180deg, #3b1f6b, #5c35a8);
   color: white;
-  padding: 24px;
   display: flex;
   flex-direction: column;
+  padding: 28px 18px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  box-shadow: 4px 0 24px rgba(0, 0, 0, 0.15);
 }
 
 .logo {
-  font-size: 35px;   /* was 22px */
-  font-weight: 7000;
-  margin-bottom: 40px;
-  color: var(--white);
-}
-.top-bar{
-    text-emphasis-color: var(--primary-dark);
+  font-size: 28px;
+  font-weight: 800;
+  color: white;
+  letter-spacing: -0.5px;
+  margin-bottom: 36px;
+  font-family: "Segoe UI", sans-serif;
 }
 
+nav {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+}
 
 .nav-item {
   display: block;
-  font-size: large;
-  font-weight: 600;
   width: 100%;
   background: transparent;
   border: none;
-  color: white;
-  padding: 12px 16px;
-  margin-bottom: 10px;
+  color: rgba(255, 255, 255, 0.7);
+  padding: 11px 14px;
   text-align: left;
   border-radius: 10px;
   cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.25s ease;
+  position: relative;
+  font-family: "Segoe UI", sans-serif;
 }
 
-.nav-item.active,
 .nav-item:hover {
-  background: var(--secondary);
+  background: rgba(255, 255, 255, 0.12);
+  color: white;
+  transform: translateX(4px);
+}
+
+.nav-item.active {
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+  font-weight: 700;
+  border-left: 3px solid white;
+  border-radius: 0 10px 10px 0;
 }
 
 .logout-btn {
-  margin-top: auto;
-  padding: 12px;
-  border-radius: 12px;
-  border: none;
-  background: var(--accent-light);
-  color: var(--primary-dark);
+  width: 100%;
+  padding: 11px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: transparent;
+  color: rgba(255, 255, 255, 0.8);
   font-weight: 600;
+  font-size: 14px;
   cursor: pointer;
+  transition: all 0.25s ease;
+  font-family: "Segoe UI", sans-serif;
+  margin-top: auto;
 }
 
-/* MAIN */
+.logout-btn:hover {
+  background: white;
+  color: #3b1f6b;
+}
+
+/* ─── MAIN ─── */
 .main-content {
   flex: 1;
-  padding: 30px;
+  padding: 32px 30px;
   overflow-y: auto;
+  margin-left: 240px;
 }
 
-/* TOP BAR */
+/* ─── TOP BAR ─── */
 .top-bar {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 30px;
+  margin-bottom: 28px;
+}
+
+.top-bar h2 {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--primary-dark);
+  font-family: "Segoe UI", sans-serif;
 }
 
 .role-badge {
-  background: var(--secondary);
+  background: var(--primary-dark);
   color: white;
-  padding: 6px 16px;
+  padding: 6px 18px;
   border-radius: 20px;
-  font-size: 14px;
+  font-size: 12px;
+  font-weight: 600;
 }
 
-/* STAT CARDS */
+/* ─── STAT CARDS ─── */
 .stats-row {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 22px;
-  margin-bottom: 35px;
-}
-
-.stat-card {
- background: var(--white);
-  padding: 22px;
-  border-radius: 18px;
-  box-shadow: 0 12px 30px rgba(83, 43, 136, 0.15);
-  transition: transform 0.2s ease;
-}
-.stat-card:hover {
-  transform: translateY(-4px);
-}
-
-.stat-card h3 {
-  font-size: 14px;
-  color: var(--text-muted);
-}
-
-.stat-card p {
-  font-size: 28px;
-  font-weight: bold;
-  margin-top: 10px;
-  color: var(--primary);
-}
-/* BIG CARD like Admin dashboard */
-.progress-card {
-  background: white;
-  margin-top: 30px;
-  padding: 28px;
-  border-radius: 24px;
-  box-shadow: 0 12px 35px rgba(0,0,0,0.08);
-}
-
-/* Title like "Weekly Progress Overview" */
-.progress-title {
-  color: var(--primary-dark);
-  font-size: 18px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
   margin-bottom: 24px;
 }
 
-/* SPLIT INTO 2 SECTIONS */
-.progress-grid {
-  display: grid;
-  grid-template-columns: 2fr 1fr; /* bar bigger, pie smaller */
-  gap: 30px;
+.stat-card {
+  background: var(--white);
+  padding: 22px;
+  border-radius: 16px;
+  box-shadow: 0 2px 12px rgba(83, 43, 136, 0.08);
+  border: 1px solid #ddd5f5;
+  transition: transform 0.2s ease;
 }
 
-/* Each section */
-.progress-section {
-  display: flex;
-  flex-direction: column;
+.stat-card:hover {
+  transform: translateY(-3px);
 }
 
-/* Section titles */
-.section-title {
-  margin-bottom: 14px;
+.stat-card h3 {
+  font-size: 11px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 1px;
   font-weight: 600;
-  color: #333;
 }
 
-/* Chart placeholders */
-.chart-placeholder {
-  flex: 1;
-  min-height: 300px;
-  background: linear-gradient(
-    135deg,
-    var(--secondary),
-    var(--accent-light)
-  );
-  border-radius: 20px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-weight: 600;
+.stat-card p {
+  font-size: 32px;
+  font-weight: 700;
+  margin-top: 10px;
   color: var(--primary-dark);
+  font-family: "Segoe UI", sans-serif;
 }
 
-/* Pie chart shape */
-.chart-placeholder.circle {
-  max-width: 300px;
-  aspect-ratio: 1 / 1;
-  border-radius: 50%;
-  margin: auto;
-}
-/* WRAPPER FOR BOTH CHART CARDS */
+/* ─── CHARTS ─── */
 .progress-wrapper {
   display: grid;
-  grid-template-columns: 2fr 1fr; /* bar bigger, pie smaller */
-  gap: 30px;
-  margin-top: 30px;
+  grid-template-columns: 2fr 1fr;
+  gap: 16px;
 }
 
-/* reuse existing card style */
 .progress-card {
   background: white;
   padding: 24px;
-  border-radius: 22px;
-  box-shadow: 0 12px 35px rgba(0,0,0,0.08);
+  border-radius: 18px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+  border: 1px solid #ddd5f5;
 }
 
-/* titles */
 .progress-title {
   color: var(--primary-dark);
-  font-size: 16px;
-  margin-bottom: 18px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 16px;
 }
-

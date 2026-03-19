@@ -9,25 +9,25 @@ function Sidebar({ role = "admin", active }) {
     navigate("/");
   };
 
-  const menuItems = {
-    admin: [
-      { label: "Dashboard", path: "/admin-dashboard" },
-      { label: "Assign Tasks", path: "/assign-task" },
-      { label: "User Progress", path: "/user-progress" },
-      { label: "Add Staffs", path: "/add-staff" },
-      { label: "Profile", path: "/profile" },
-    ],
-    user: [
-      { label: "Dashboard", path: "/user-dashboard" },
-      { label: "My Tasks", path: "/my-tasks" },
-      { label: "Progress", path: "/progress" },
-      { label: "Profile", path: "/profile" },
-    ],
-  };
+const menuItems = {
+  admin: [
+    { label: "Dashboard", path: "/admin-dashboard" },
+    { label: "Assign Tasks", path: "/assign-task" },
+    { label: "User Progress", path: "/user-progress" },
+    { label: "Add Staffs", path: "/add-staff" },
+    { label: "Profile", path: "/profile" },
+  ],
+  user: [
+    { label: "Dashboard", path: "/user-dashboard" },
+    { label: "Task History", path: "/task-history" },
+    { label: "Task Progress", path: "/task-progress" },
+    { label: "Profile", path: "/user-profile" },
+  ],
+};
 
   return (
     <aside className="sidebar">
-      <h2 className="logo">OOPS</h2>
+      <h2 className="logo">Oops</h2>
 
       <ul>
         {menuItems[role].map((item) => (

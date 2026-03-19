@@ -66,7 +66,7 @@ function AddStaff() {
 
   return (
     <div className="staff-container">
-      <Sidebar />
+      <Sidebar role="admin" active="Add Staffs" />
 
       <div className="staff-content">
         <h2>Add Staff</h2>

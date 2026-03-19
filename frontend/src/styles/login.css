@@ -1,78 +1,124 @@
+/* =========================
+   GLOBAL
+========================= */
 * {
   box-sizing: border-box;
   font-family: "Segoe UI", sans-serif;
+  margin: 0;
+  padding: 0;
 }
 
+/* =========================
+   LAYOUT
+========================= */
 .login-container {
   height: 100vh;
-  background: linear-gradient(
-    135deg,
-    #c8b1e4,
-    #f4effa
-  );
+  background: #ede8f7;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
+/* =========================
+   CARD
+========================= */
 .login-card {
   background: #ffffff;
-  width: 360px;
-  padding: 40px;
-  border-radius: 14px;
-  box-shadow: 0 10px 30px rgba(83, 43, 136, 0.25);
+  width: 400px;
+  padding: 44px 40px;
+  border-radius: 20px;
+  box-shadow: 0 4px 24px rgba(83, 43, 136, 0.12);
+  border: 1px solid #ddd5f5;
   text-align: center;
 }
 
+/* =========================
+   HEADING
+========================= */
 .login-card h2 {
-  color: #532b88;
+  font-size: 28px;
+  font-weight: 800;
+  color: #3b1f6b;
   margin-bottom: 6px;
+  letter-spacing: -0.5px;
 }
 
 .login-card p {
-  color: #532b88;
-  opacity: 0.8;
+  color: #8e82a8;
   font-size: 14px;
-  margin-bottom: 25px;
+  margin-bottom: 32px;
 }
 
+/* =========================
+   INPUTS
+========================= */
 .login-card input {
   width: 100%;
-  padding: 12px;
-  margin-bottom: 15px;
-  border-radius: 8px;
-  border: 1px solid #c8b1e4;
-  background: #f4effa;
+  padding: 12px 16px;
+  margin-bottom: 14px;
+  border-radius: 10px;
+  border: 1px solid #ddd5f5;
+  background: #faf8ff;
   outline: none;
   font-size: 14px;
+  color: #2e1a47;
+  transition: all 0.2s ease;
+  font-family: "Segoe UI", sans-serif;
 }
 
 .login-card input:focus {
-  border-color: #9b72cf;
-  background: #ffffff;
+  border-color: #7c4dbd;
+  background: white;
+  box-shadow: 0 0 0 3px rgba(124, 77, 189, 0.1);
 }
 
+.login-card input::placeholder {
+  color: #c4b8d8;
+}
+
+/* =========================
+   BUTTON
+========================= */
 .login-card button {
   width: 100%;
-  padding: 12px;
-  background: #9b72cf;
+  padding: 13px;
+  background: linear-gradient(135deg, #3b1f6b, #7c4dbd);
   color: #ffffff;
   border: none;
-  border-radius: 8px;
+  border-radius: 10px;
   font-size: 15px;
   font-weight: 600;
   cursor: pointer;
-  transition: 0.3s;
+  transition: all 0.25s ease;
+  font-family: "Segoe UI", sans-serif;
+  margin-top: 4px;
+  letter-spacing: 0.3px;
 }
 
 .login-card button:hover {
-  background: #532b88;
+  background: linear-gradient(135deg, #5c35a8, #9b6dd6);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 16px rgba(83, 43, 136, 0.3);
 }
 
-.forgot {
+.login-card button:active {
+  transform: translateY(0);
+}
+
+/* =========================
+   BOTTOM LINK
+========================= */
+.login-card .forgot {
   display: block;
-  margin-top: 18px;
+  margin-top: 20px;
   font-size: 13px;
-  color: #532b88;
+  color: #7c4dbd;
   cursor: pointer;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.login-card .forgot:hover {
+  color: #3b1f6b;
+  text-decoration: underline;
 }

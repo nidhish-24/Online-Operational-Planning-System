@@ -1,95 +1,138 @@
+/* =========================
+   LAYOUT
+========================= */
 .assign-container {
   display: flex;
   min-height: 100vh;
-  background: #f4effa;
+  background: #ede8f7;
 }
 
-/* CENTER THE CONTENT AREA */
 .assign-content {
   flex: 1;
-  padding: 40px;
+  margin-left: 240px;
+  padding: 40px 30px;
   display: flex;
   flex-direction: column;
-  align-items: center;        /* horizontal center */
-  justify-content: center;    /* vertical center */
+  align-items: center;
 }
 
-/* TITLE */
+/* =========================
+   PAGE TITLE
+========================= */
 .assign-content h2 {
-  margin-bottom: 28px;
-  color: #2d2a4a;
-  font-size: 28px;
-  font-weight: 600;
+  font-size: 20px;
+  font-weight: 700;
+  color: #3b1f6b;
+  margin-bottom: 24px;
+  align-self: flex-start;
+  margin-left: calc(50% - 240px);
 }
 
-/* FORM CARD */
+/* =========================
+   FORM CARD
+========================= */
 .assign-form {
-  background: #ffffff;
-  padding: 36px;
-  width: 100%;
-  max-width: 540px;
+  background: white;
   border-radius: 18px;
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
+  padding: 32px;
+  width: 100%;
+  max-width: 480px;
+  box-shadow: 0 2px 16px rgba(83, 43, 136, 0.10);
+  border: 1px solid #ddd5f5;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
 }
 
-/* FORM GROUP */
+/* =========================
+   FORM GROUPS
+========================= */
 .form-group {
   display: flex;
   flex-direction: column;
-  margin-bottom: 20px;
+  gap: 6px;
 }
 
 .form-group label {
-  margin-bottom: 8px;
-  font-weight: 500;
-  color: #444;
+  font-size: 12px;
+  font-weight: 700;
+  color: #8e82a8;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
 }
 
-/* 🔹 INPUT FIELDS */
-.form-group input {
-  padding: 12px 14px;
-  border-radius: 10px;
-  border: 1px solid #ccc;
-  font-size: 15px;
-  transition: 0.2s ease;
-}
-
-.form-group input:focus {
-  outline: none;
-  border-color: #6a5acd;
-}
-
-/* 🔹 TEXTAREA FOR TASK DESCRIPTION */
+.form-group input,
+.form-group select,
 .form-group textarea {
-  padding: 12px 14px;
+  padding: 11px 14px;
   border-radius: 10px;
-  border: 1px solid #ccc;
-  font-size: 15px;
-  resize: none;            /* Clean look */
-  min-height: 90px;        /* Good height */
-  transition: 0.2s ease;
-}
-
-.form-group textarea:focus {
+  border: 1px solid #ddd5f5;
+  background: #faf8ff;
+  font-size: 14px;
+  color: #2e1a47;
   outline: none;
-  border-color: #6a5acd;
+  transition: all 0.2s ease;
+  font-family: "Segoe UI", sans-serif;
+  width: 100%;
 }
 
-/* BUTTON */
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: #7c4dbd;
+  background: white;
+  box-shadow: 0 0 0 3px rgba(124, 77, 189, 0.1);
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+  color: #c4b8d8;
+}
+
+.form-group select {
+  cursor: pointer;
+}
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 100px;
+  line-height: 1.5;
+}
+
+.form-group input[type="date"] {
+  cursor: pointer;
+}
+
+/* =========================
+   SUBMIT BUTTON
+========================= */
 .assign-btn {
   width: 100%;
-  margin-top: 10px;
-  padding: 14px;
+  padding: 13px;
+  border-radius: 10px;
   border: none;
-  border-radius: 12px;
-  background: #6a5acd;
+  background: linear-gradient(135deg, #3b1f6b, #7c4dbd);
   color: white;
-  font-size: 16px;
-  font-weight: 500;
+  font-size: 15px;
+  font-weight: 600;
   cursor: pointer;
-  transition: 0.2s ease;
+  transition: all 0.25s ease;
+  font-family: "Segoe UI", sans-serif;
+  margin-top: 4px;
 }
 
 .assign-btn:hover {
-  background: #5948c7;
+  background: linear-gradient(135deg, #5c35a8, #9b6dd6);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 16px rgba(83, 43, 136, 0.3);
+}
+
+.assign-btn:active {
+  transform: translateY(0);
+}
+
+.assign-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+  transform: none;
 }
