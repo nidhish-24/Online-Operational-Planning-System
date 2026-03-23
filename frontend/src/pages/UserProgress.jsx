@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { supabase } from "../supabase";
-import "../styles/userProgress.css";
+import "../styles/userprogress.css";
 import UserSidebar from "../components/Sidebar";
 
 function UserProgress() {
