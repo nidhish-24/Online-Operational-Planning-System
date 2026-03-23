@@ -1,5 +1,5 @@
 import { useState } from "react";
-import "../styles/addStaff.css";
+import "../styles/addstaff.css";
 import Sidebar from "../components/Sidebar";
 
 function AddStaff() {
