@@ -20,11 +20,13 @@ function AddStaff() {
     });
   };
 
- const handleSubmit = async (e) => {
+const handleSubmit = async (e) => {
   e.preventDefault();
 
+  const API_URL = "https://oops-backend-lgx5.onrender.com";
+
   try {
-    const response = await fetch("http://localhost:5000/create-staff", {
+    const response = await fetch(`${API_URL}/create-staff`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
