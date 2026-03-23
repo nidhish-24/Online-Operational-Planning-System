@@ -71,9 +71,9 @@ function Login() {
           <button type="submit">Login</button>
         </form>
 
-        <span className="signup-text">
+        {/* <span className="signup-text">
           Don’t have an account? <Link to="/signup">Sign up</Link>
-        </span>
+        </span> */}
       </div>
     </div>
   );
